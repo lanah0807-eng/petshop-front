@@ -1,0 +1,414 @@
+.myBox{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.2);
+  min-width: 300px;
+  text-align: center;
+}
+
+
+
+/* navigation */
+/* ________________________________________________________________________ */
+/* ===== Navigation bar ===== */
+
+/* ===== NAVIGATION TASK BAR (לפי #navigation ו-.links) ===== */
+
+/* סרגל ניווט */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(8px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;   /
+}
+
+/* קבוצה של כפתורים */
+.nav-group {
+  display: flex;
+  justify-content: center;  /* מרכז את הכפתורים */
+
+  width: 100%;              /* גורם לקבוצה לתפוס את כל הרוחב */
+}
+
+
+/* להזיז את logout ממש לקצה ימין */
+.nav-logout {
+  margin-left: auto;
+}
+
+/* בסיס כפתור */
+.nav-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  background: white;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: 0.2s ease;
+  white-space: nowrap;   /* מונע ירידת שורה */
+  min-width: auto;       /* מבטל רוחב קבוע אם יש */
+}
+
+/* ניטרלי – שאר הכפתורים */
+.nav-btn--neutral {
+  color: #4b5563;
+  border-color: #d1d5db;
+}
+.nav-btn--neutral:hover {
+  background: #f3f4f6;
+}
+
+/* ירוק – login / signup */
+.nav-btn--success {
+  color: #059669;
+  border-color: #6ee7b7;
+}
+.nav-btn--success:hover {
+  background: #ecfdf5;
+}
+
+/* אדום – logout */
+.nav-btn--danger {
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+.nav-btn--danger:hover {
+  background: #fef2f2;
+}
+
+
+
+
+/* ______________________________________________________________________________________________ */
+/* ===== Categories (top buttons) ===== */
+#cats{
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(0,0,0,0.04);
+  border-radius: 999px;
+}
+
+.catBtn{
+  border: 0;
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.catBtn:hover{
+  background: rgba(99,102,241,0.15);
+}
+
+.catBtn.active{
+  background: rgba(99,102,241,0.25);
+}
+
+/* ===== Products grid ===== */
+.products-container{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1100px){
+  .products-container{
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 800px){
+  .products-container{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px){
+  .products-container{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Product card ===== */
+.productCard{
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.productCard:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+}
+
+/* ===== Text ===== */
+.productCard h3{
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.productCard .details{
+  margin: 4px 0;
+  font-size: 14px;
+  color: rgba(0,0,0,0.7);
+}
+
+/* ===== Image ===== */
+.productImg{
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  margin: 14px 0;
+  padding: 10px;
+  background: rgba(0,0,0,0.04);
+  border-radius: 14px;
+}
+
+/* ===== Buttons ===== */
+.cardActions{
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btnSmall{
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.15);
+  background: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 100px;
+  transition: 0.2s;
+}
+
+.btnSmall:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.btnSmall.danger{
+  border-color: rgba(239,68,68,0.4);
+  background: rgba(239,68,68,0.1);
+}
+
+
+
+
+/* style for sign up page + create product*/
+/* page background */
+.page{
+  min-height: calc(100vh - 80px);
+  min-width: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(1200px 600px at 20% 10%, #eef2ff 0%, transparent 60%),
+              radial-gradient(900px 500px at 80% 20%, #f0fdf4 0%, transparent 55%),
+              #ffffff;
+}
+
+
+/* card container */
+.card{
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  backdrop-filter: blur(10px);
+}
+
+/* headings */
+.title{
+  margin: 0 0 6px 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.subtitle{
+  margin: 0 0 18px 0;
+  color: rgba(0,0,0,0.6);
+  font-size: 14px;
+}
+
+/* form */
+.form{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* ⬅️ זה מה שמפריד אותם לשניים */
+  gap: 12px;
+}
+
+
+@media (max-width: 520px){
+  .grid{ grid-template-columns: 1fr; }
+}
+
+/* inputs */
+.input{
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.12);
+  outline: none;
+  background: #fff;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.input::placeholder{
+  color: rgba(0,0,0,0.35);
+}
+
+.input:focus{
+  border-color: rgba(99,102,241,0.7);
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.15);
+}
+
+/* button */
+.btn{
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(90deg, #ff52f1 0%, #ff64ed 100%);
+  color: white;
+  transition: transform 0.05s ease, opacity 0.2s ease;
+}
+
+.btn:hover{ opacity: 0.95; }
+.btn:active{ transform: translateY(1px); }
+
+.hint{
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  color: rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+.input[type="file"]{
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.input[type="file"]::file-selector-button{
+  border: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-right: 10px;
+  cursor: pointer;
+  background: rgba(99,102,241,0.12);
+  font-weight: 700;
+}
+
+/* ===== PETSHOP – רקע כללי בלבד ===== */
+
+body{
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #2b1f18;
+  padding-top: 80px;
+
+  /* רקע חמים בסגנון חנות חיות */
+  background:
+    radial-gradient(900px 500px at 10% 10%, rgba(168,108,63,0.25), transparent 60%),
+    radial-gradient(900px 500px at 90% 20%, rgba(216,154,106,0.25), transparent 60%),
+    radial-gradient(900px 500px at 50% 100%, rgba(122,74,42,0.15), transparent 60%),
+    linear-gradient(180deg, #fbf5ee, #f3e7d9);
+  
+  min-height: 100vh;
+}
+
+/* ===== PETSHOP – paw prints עדין, רקע מאחורי הכל ===== */
+
+body{
+  position: relative;
+}
+
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;                 /* ✅ מאחורי הכל */
+  opacity: 0.18;               /* ✅ עדין */
+  filter: blur(0.6px);
+
+  /* טביעת כף קטנה ועדינה (4 עיגולים) */
+  background-image:
+    radial-gradient(circle at 18px 18px, rgba(122,74,42,0.16) 10%, transparent 11%),
+    radial-gradient(circle at 34px 18px, rgba(122,74,42,0.16) 6%,  transparent 7%),
+    radial-gradient(circle at 48px 18px, rgba(122,74,42,0.16) 6%,  transparent 7%),
+    radial-gradient(circle at 34px 34px, rgba(122,74,42,0.16) 9%,  transparent 10%);
+
+  background-size: 190px 190px;   /* ✅ מרווחים גדולים -> פחות מבולגן */
+  background-position: 0 0;
+}
+
+.paw{
+  height: 30px;
+  width: 30px;
+}
+
+.nav-profile-img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;      /* עושה עיגול */
+  object-fit: cover;       /* שומר שהתמונה לא תימתח */
+  border: 2px solid #e5e7eb;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* מיקום בצד ימין בתוך ה-navbar */
+.nav-profile-wrapper {
+  margin-left: auto;       /* דוחף לצד ימין */
+  display: flex;
+  align-items: center;
+}
